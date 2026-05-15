@@ -3,7 +3,6 @@ include 'classes.php';
 $userObj = new User();
 
 if (isset($_POST['register'])) {
-    // السطر اللي كان فيه المشكلة في الصورة image_cdb497.png
     $res = $userObj->register($_POST['user'], $_POST['pass'], $_FILES['img']);
     if ($res == "Success") {
         header("Location: login.php");

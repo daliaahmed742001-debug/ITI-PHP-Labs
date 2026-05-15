@@ -19,12 +19,12 @@ class User extends Person {
         file_put_contents($this->storage, $data, FILE_APPEND);
         return "Success";
     }
-
-    // Read (هنا الدالة الموحدة)
+    ______________________________
+    // Read 
     public function read() { 
         return file_exists($this->storage) ? file($this->storage, FILE_IGNORE_NEW_LINES) : [];
     }
-
+    ______________________________
     // Update
     public function update($oldName, $newName, $newPass) {
         $users = $this->read();
@@ -36,7 +36,7 @@ class User extends Person {
         }
         file_put_contents($this->storage, implode(PHP_EOL, $users) . PHP_EOL);
     }
-
+    ______________________________
     // Delete
     public function delete($username) {
         $users = $this->read();
