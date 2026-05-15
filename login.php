@@ -3,7 +3,7 @@ include 'classes.php';
 $userObj = new User();
 
 if (isset($_POST['login'])) {
-    $users = $userObj->read(); // غيرنا getAllUsers لـ read
+    $users = $userObj->read(); 
     $found = false;
     foreach ($users as $line) {
         $parts = explode("|", $line);
